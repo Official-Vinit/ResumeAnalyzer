@@ -52,3 +52,13 @@ button {
   background: #f9f9f9;
   border-radius: 8px;
 }
+
+pre.resume-text {
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  background: #eee;
+  padding: 12px;
+  border-radius: 8px;
+  max-height: 300px;
+  overflow-y: auto;
+}

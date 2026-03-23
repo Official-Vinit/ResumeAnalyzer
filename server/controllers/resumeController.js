@@ -1,3 +1,7 @@
+const fs = require("fs");
+const axios = require("axios");
+const FormData = require("form-data");
+
 const uploadResume = async (req, res) => {
     try {
         const { jobDescription } = req.body;
@@ -16,16 +20,19 @@ const uploadResume = async (req, res) => {
             });
         }
 
+        const formData = new FormData();
+        formData.append("resume", fs.createReadStream(req.file.path));
+        formData.append("jobDescription", jobDescription);
+
+        const mlResponse = await axios.post("http://127.0.0.1:8000/analyze", formData, {
+            headers: formData.getHeaders(),
+            maxBodyLength: Infinity,
+        });
+
         return res.status(200).json({
             success: true,
             message: "Resume uploaded successfully",
-            data: {
-                fileName: req.file.filename,
-                originalName: req.file.originalname,
-                filePath: req.file.path,
-                mimeType: req.file.mimetype,
-                jobDescriptionLength: jobDescription.length,
-            },
+            data: mlResponse.data.data,
         });
     } catch (error) {
         return res.status(500).json({
