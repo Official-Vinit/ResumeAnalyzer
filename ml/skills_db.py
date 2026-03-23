@@ -5,7 +5,6 @@ SKILLS_DB = [
     "typescript",
     "react",
     "nodejs",
-    "node.js",
     "express",
     "mongodb",
     "mysql",
