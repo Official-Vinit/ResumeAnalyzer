@@ -39,7 +39,7 @@ function App() {
           "Content-Type": "multipart/form-data",
         },
       });
-      setResponse(res.data);
+      setResponse(res.data.data);
     } catch (err) {
       setError(err.response?.data?.message || "Something went wrong");
     } finally {
@@ -76,12 +76,34 @@ function App() {
 
       {response && (
         <div className="result">
-          <h2>Upload Result</h2>
-          <p><strong>Message:</strong> {response.message}</p>
-          <p><strong>Original File:</strong> {response.data.originalName}</p>
-          <p><strong>Stored File:</strong> {response.data.fileName}</p>
-          <p><strong>MIME Type:</strong> {response.data.mimeType}</p>
-          <p><strong>Job Description Length:</strong> {response.data.jobDescriptionLength}</p>
+          <h2>Analysis Result</h2>
+          <p><strong>File:</strong> {response.filename}</p>
+          <p><strong>Match Score:</strong> {response.match_score}%</p>
+
+          <div>
+            <strong>Resume Skills:</strong>
+            <p>{response.resume_skills.join(", ") || "None found"}</p>
+          </div>
+
+          <div>
+            <strong>JD Skills:</strong>
+            <p>{response.jd_skills.join(", ") || "None found"}</p>
+          </div>
+
+          <div>
+            <strong>Matched Skills:</strong>
+            <p>{response.matched_skills.join(", ") || "None found"}</p>
+          </div>
+
+          <div>
+            <strong>Missing Skills:</strong>
+            <p>{response.missing_skills.join(", ") || "None found"}</p>
+          </div>
+
+          <div>
+            <strong>Extracted Resume Text:</strong>
+            <pre className="resume-text">{response.resume_text}</pre>
+          </div>
         </div>
       )}
     </div>
